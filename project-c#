@@ -1,0 +1,158 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+
+namespace KartikeyMishra_Final_Project
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int menu;
+            while (true)
+            {
+                Console.WriteLine("\nMain Menu");
+                Console.WriteLine("1. Basketball acceptance");
+                Console.WriteLine("2. Addition");
+                Console.WriteLine("3.Combination");
+                Console.WriteLine("4. Reverse Word");
+                Console.WriteLine("5. Exit");
+                Console.WriteLine("Please Enter a Number From Above");
+
+                menu = Convert.ToInt32(Console.ReadLine());
+
+                switch (menu)
+                {
+                    case 1:
+                        BasketBallAcceptance();
+                        break;
+                    case 2:
+
+                        Addition();
+                        break;
+
+                    case 3:
+                        Combination();
+                        break;
+                    case 4:
+                        ReverseWord();
+                        break;
+                    case 5:
+                        Exiting();
+                        break;
+                    default:
+                        Console.WriteLine("Sorry You Entered Wrong!!");
+                        break;
+
+                }
+
+            }
+
+        }
+        static void BasketBallAcceptance()
+        {
+
+            Console.WriteLine("\nPlease Enter The Following :");
+
+            Console.WriteLine("Name : ");
+            string playerName = Console.ReadLine();
+            Console.WriteLine("Surname : ");
+            string playerSurname = Console.ReadLine();
+            Console.WriteLine("Height : ");
+            double playerHeight = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Gender (1 for boy and 2 for girl)");
+            int playerGender = Convert.ToInt32(Console.ReadLine());
+
+            if (playerGender == 1 && playerHeight > 180)
+            {
+                Console.WriteLine("You are in the team!!");
+            }
+            else if (playerGender == 2 && playerHeight > 180)
+            {
+                Console.WriteLine("You are in the team");
+            }
+            else
+            {
+                Console.WriteLine("You are not on the team");
+            }
+        }
+
+        static void Addition()
+        {
+            Console.WriteLine("\nPlease Enter the following : ");
+
+            Console.WriteLine("Number 1 : ");
+            int firstnumber = Convert.ToInt32(Console.ReadLine());
+
+            Console.WriteLine("Number 2 : ");
+            int secondnumber = Convert.ToInt32(Console.ReadLine());
+
+            int Result = firstnumber + secondnumber;
+
+            Console.WriteLine("Addition of the two numbers is : " + Result);
+        }
+        static void Combination()
+        {
+            Console.WriteLine("\nPlease enter the following : ");
+
+            Console.WriteLine("Number 1 : ");
+            int n = Convert.ToInt32(Console.ReadLine());
+
+            Console.WriteLine("Number 2 : ");
+            int m = Convert.ToInt32(Console.ReadLine());
+
+            int FactorialN = GetFactorial(n);
+            int FactorialM = GetFactorial(m);
+            int FactorialNM = GetFactorial(n - m);
+
+            int CombinationResult = FactorialN / (FactorialM * FactorialNM);
+
+            Console.WriteLine("The combination of " + n + " and " + m + " is : " + CombinationResult);
+        }
+        static int GetFactorial(int num)
+        {
+
+            int Result = 1;
+            int i;
+            for (i = 1; i <= num; i++)
+            {
+                Result = Result * i;
+            }
+            return Result;
+        }
+
+        static void ReverseWord()
+        {
+            Console.WriteLine("\nPlease Enter the following : ");
+            Console.WriteLine("Word : ");
+            string inputword = Console.ReadLine();
+            string reversedWord = " ";
+            for (int i = inputword.Length - 1; i >= 0; i--)
+            {
+                
+                reversedWord += inputword[i];
+            }
+            Console.WriteLine("The reversed word is : " + reversedWord);
+        }
+         static void Exiting()
+        {
+            Console.Write("ARE YOU SURE? (Y/N): ");
+            string userAnswer = Console.ReadLine();
+
+            if (userAnswer == "Y" || userAnswer == "y")
+            {
+                Console.WriteLine("Good bye!!!!");
+                Environment.Exit(0);
+            }
+            else if (userAnswer == "N" || userAnswer == "n")
+            {
+                Console.WriteLine("Exit cancelled.");
+            }
+            else
+            {
+                Console.WriteLine("Invalid input. Please enter Y or N.");
+            }
+        }
+    }
+}
